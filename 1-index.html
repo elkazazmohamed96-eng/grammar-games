@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C7B">
+<title>قواعد الإنجليزي — Mr Mohamed Elkzaz</title>
+<style>
+:root{
+  --cream:#FAF3E3; --cream2:#FFFCF4; --ink:#1F2A2E; --ink2:#5B6B70;
+  --teal:#0E7C7B; --teal-d:#0A5C5B; --teal-l:#E2F1EE; --teal-mid:#12A594;
+  --gold:#F2B705; --gold-l:#FFF3CC; --red:#E2543B; --red-l:#FCE7E2;
+  --blue:#2F6FED; --blue-l:#E5EDFD; --line:#EADFC8; --ok:#1E9E6A; --ok-l:#E1F5EC;
+  --shadow:0 10px 30px rgba(31,42,46,.10), 0 2px 6px rgba(31,42,46,.06);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI","Tahoma",Arial,"Noto Naskh Arabic",sans-serif;
+  color:var(--ink); background:var(--cream);
+  background-image:radial-gradient(rgba(14,124,123,.07) 1px, transparent 1px);
+  background-size:22px 22px;
+  min-height:100vh; line-height:1.5;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:14px 14px 40px}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- top bar ---------- */
+.topbar{max-width:840px;margin:0 auto 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;
+  border-radius:var(--r);padding:10px 14px;box-shadow:var(--shadow);margin-bottom:16px}
+.topbar .tb-title{font-weight:700;font-size:16px;flex:1;min-width:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px;
+  background:rgba(255,255,255,.16);color:#fff;transition:background .15s, transform .1s}
+.iconbtn:hover{background:rgba(255,255,255,.28)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn.off{opacity:.42;text-decoration:line-through}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.chip b{font-size:16px}
+
+/* ---------- hero / home ---------- */
+.hero{background:linear-gradient(135deg,#0E7C7B 0%,#12A594 60%,#0A5C5B 100%);
+  color:#fff;border-radius:24px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,.08)}
+.hero h1{margin:0 0 4px;font-size:26px;letter-spacing:.2px}
+.hero p{margin:0;opacity:.92;font-size:15px}
+.hero .brand{margin-top:12px;display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;
+  padding:5px 12px;font-size:12px;letter-spacing:.6px;font-weight:700}
+.hero .tot{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+.hero .tot span{background:rgba(255,255,255,.14);border-radius:12px;padding:7px 12px}
+
+.modeseg{display:flex;gap:8px;margin:16px 0 6px;background:var(--cream2);border:1px solid var(--line);
+  border-radius:14px;padding:6px;box-shadow:var(--shadow)}
+.modeseg button{flex:1;padding:10px;border-radius:10px;font-weight:700;font-size:15px;color:var(--ink2)}
+.modeseg button.on{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(14,124,123,.28)}
+.hintline{font-size:13px;color:var(--ink2);margin:8px 4px 14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ucard{background:var(--cream2);border:1px solid var(--line);border-radius:var(--r);padding:14px;
+  box-shadow:var(--shadow);transition:transform .12s, box-shadow .12s;position:relative}
+.ucard:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(31,42,46,.14)}
+.ucard .uhead{display:flex;align-items:center;gap:10px;margin-bottom:4px;padding-left:58px;min-height:30px}
+.ubub{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;background:var(--teal-l);flex:none}
+.ucard h3{margin:0;font-size:16.5px;line-height:1.25}
+.ucard .en{font-size:12.5px;color:var(--ink2);font-weight:600;direction:ltr;text-align:right}
+.ucard .rule{font-size:12.5px;color:var(--teal-d);background:var(--teal-l);border-radius:9px;padding:5px 9px;margin:8px 0 10px;direction:ltr;text-align:left}
+.glist{display:flex;flex-direction:column;gap:6px}
+.gbtn{display:flex;align-items:center;gap:8px;width:100%;text-align:right;padding:9px 10px;border-radius:11px;
+  background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;transition:background .12s,transform .1s}
+.gbtn:hover{background:var(--teal-l);border-color:#BFE3DC}
+.gbtn:active{transform:scale(.985)}
+.gbtn .gt{font-size:16px;width:22px;text-align:center;flex:none}
+.gbtn .gname{flex:1}
+.gbtn .stars{font-size:12px;letter-spacing:1px;color:#D8CCB2;direction:ltr}
+.gbtn .stars i{font-style:normal}
+.gbtn .stars i.on{color:var(--gold)}
+.utotal{position:absolute;top:12px;left:12px;font-size:11px;color:var(--ink2);background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:2px 8px;direction:ltr}
+
+/* ---------- unit screen ---------- */
+.ruler{background:var(--cream2);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.ruler h2{margin:0 0 2px;font-size:20px}
+.ruler .sub{font-size:13px;color:var(--ink2);direction:ltr;text-align:right;font-weight:600}
+.ruler .formula{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.ruler .formula div{background:var(--teal-l);border-radius:10px;padding:8px 12px;font-size:14px;direction:ltr;text-align:left;font-weight:600;color:var(--teal-d)}
+.bigbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.bigbtn{background:var(--cream2);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:12px;text-align:right;transition:transform .12s,box-shadow .12s}
+.bigbtn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(31,42,46,.14)}
+.bigbtn .bi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--gold-l);flex:none}
+.bigbtn .bt{font-weight:700;font-size:16px}
+.bigbtn .bs{font-size:12.5px;color:var(--ink2)}
+.bigbtn .bstars{margin-right:auto;font-size:13px;letter-spacing:1px;color:#D8CCB2;direction:ltr}
+.bigbtn .bstars i{font-style:normal}
+.bigbtn .bstars i.on{color:var(--gold)}
+
+/* ---------- game stage ---------- */
+.stage{max-width:840px;margin:0 auto;background:var(--cream2);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink2);margin-bottom:10px}
+.qmeta .lvl{background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+.pbar{height:6px;background:#EFE6D2;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal-mid),var(--teal));border-radius:99px;transition:width .3s}
+.qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;text-align:center;direction:ltr;
+  box-shadow:inset 0 0 0 1px #fff}
+.qcard .qs{font-size:23px;font-weight:700;line-height:1.45;letter-spacing:.2px}
+.qcard .qs .blank{display:inline-block;min-width:64px;border-bottom:3px solid var(--teal-mid);color:var(--teal);margin:0 4px}
+.qcard .qh{font-size:13.5px;color:var(--ink2);margin-top:8px;direction:rtl}
+.opts{display:grid;direction:ltr;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 10px;font-size:18px;font-weight:700;
+  direction:ltr;transition:transform .1s,border-color .15s,background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.opt .num{width:22px;height:22px;border-radius:7px;background:var(--cream);color:var(--ink2);font-size:12px;display:grid;place-items:center;font-weight:700}
+.opt:hover{border-color:var(--teal-mid);background:#F7FCFB}
+.opt:active{transform:scale(.98)}
+.opt.correct{border-color:var(--ok);background:var(--ok-l)}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opt.dim{opacity:.45}
+.opt:disabled{cursor:default}
+
+/* rocket */
+.track{position:relative;height:56px;margin-top:16px;border-radius:12px;background:linear-gradient(180deg,#F7FBFA,#EDF6F4);overflow:hidden}
+.track .ground{position:absolute;left:0;right:0;bottom:0;height:3px;background:#DCEBE7}
+.rocket{position:absolute;bottom:6px;left:8px;font-size:26px;transition:left .9s cubic-bezier(.2,.9,.2,1), transform .9s;transform:rotate(0)}
+.flag{position:absolute;bottom:4px;right:8px;font-size:22px}
+.track .pts{position:absolute;top:6px;left:10px;font-size:12px;color:var(--teal-d);font-weight:700;direction:ltr}
+.track.teamb .rocket{filter:hue-rotate(320deg)}
+
+/* build game */
+.prompt-ar{background:var(--gold-l);border-radius:12px;padding:12px 14px;font-size:18px;font-weight:700;text-align:center;margin-bottom:12px}
+.tray{min-height:64px;border:2px dashed #CFE4DF;border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;background:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:11px;padding:9px 13px;font-size:17px;font-weight:700;direction:ltr;
+  transition:transform .1s,border-color .12s,background .12s;box-shadow:0 2px 0 #EFE6D2}
+.tile:hover{border-color:var(--teal-mid)}
+.tile:active{transform:scale(.96)}
+.tile.used{opacity:.28;pointer-events:none}
+.tray .tile{background:var(--teal-l);border-color:#BFE3DC}
+.tray .tile:hover{border-color:var(--red);background:var(--red-l)}
+
+/* sort game */
+.sortcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 16px;text-align:center;
+  font-size:21px;font-weight:700;direction:ltr;min-height:96px;display:grid;place-items:center}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bucket{position:relative;border:2px solid var(--line);border-radius:16px;padding:16px 10px 12px;background:#fff;transition:border-color .15s,background .15s,transform .1s}
+.bucket:hover{border-color:var(--teal-mid);background:#F7FCFB}
+.bucket .bl{font-size:17px;font-weight:800;direction:ltr}
+.bucket .bh{font-size:12px;color:var(--ink2);margin-top:2px}
+.bucket .bc{position:absolute;top:8px;left:8px;font-size:11px;color:var(--teal-d);font-weight:800;direction:ltr;background:var(--cream);border:1px solid var(--line);border-radius:7px;padding:1px 6px}
+.bucket.right{border-color:var(--ok);background:var(--ok-l)}
+.bucket.bad{border-color:var(--red);background:var(--red-l)}
+
+/* true/false */
+.tfcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 18px;text-align:center;font-size:24px;
+  font-weight:700;direction:ltr;min-height:120px;display:grid;place-items:center;line-height:1.4}
+.tfbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tfbtn{padding:16px;border-radius:16px;font-size:19px;font-weight:800;border:2px solid var(--line);background:#fff}
+.tfbtn.yes:hover{border-color:var(--ok);background:var(--ok-l)}
+.tfbtn.no:hover{border-color:var(--red);background:var(--red-l)}
+.tfbtn.right{border-color:var(--ok);background:var(--ok-l)}
+.tfbtn.bad{border-color:var(--red);background:var(--red-l)}
+.streak{text-align:center;font-size:13px;color:var(--ink2);margin-top:10px;min-height:18px}
+
+/* feedback sheet */
+.fb{margin-top:14px;border-radius:16px;padding:14px;border:2px solid var(--line);background:#fff;animation:pop .25s ease}
+.fb.ok{border-color:#B7E4D0;background:linear-gradient(180deg,#F1FBF6,#fff)}
+.fb.bad{border-color:#F3C3B8;background:linear-gradient(180deg,#FEF3F0,#fff)}
+.fb .fbh{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.fb .fix{direction:ltr;text-align:left;font-size:16px;font-weight:700;margin-top:6px;background:#fff;border-radius:10px;padding:8px 10px;border:1px dashed var(--line)}
+.fb .why{font-size:14.5px;color:var(--ink2);margin-top:8px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.nextrow{display:flex;justify-content:flex-start;margin-top:12px}
+.btn{background:var(--teal);color:#fff;border-radius:13px;padding:12px 22px;font-size:16px;font-weight:800;
+  box-shadow:0 6px 16px rgba(14,124,123,.3);transition:transform .1s,background .15s}
+.btn:hover{background:var(--teal-d)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--teal-d);border:2px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);color:#4A3400;box-shadow:0 6px 16px rgba(242,183,5,.32)}
+.kbdhint{font-size:12px;color:var(--ink2);margin-top:10px;text-align:center;max-width:840px;margin-left:auto;margin-right:auto}
+#qCount{direction:ltr}
+.linkbtn{color:var(--ink2);font-size:14px;font-weight:700;text-decoration:underline;padding:8px 12px}
+.linkbtn:hover{color:var(--teal-d)}
+
+/* scoreboard teams */
+.teams{display:flex;gap:10px;margin-bottom:12px;max-width:840px;margin-left:auto;margin-right:auto}
+.team{flex:1;border-radius:14px;padding:10px;border:2px solid var(--line);background:#fff;text-align:center;transition:.2s}
+.team .tn{font-weight:800;font-size:14px}
+.team .tv{font-size:22px;font-weight:800;direction:ltr}
+.team.red{border-color:#F3C3B8;background:var(--red-l);color:#8C2C18}
+.team.blue{border-color:#C3D3F7;background:var(--blue-l);color:#1C3F96}
+.team.active{box-shadow:0 0 0 3px rgba(14,124,123,.25);transform:translateY(-2px)}
+
+/* end screen */
+.endcard{max-width:640px;margin:0 auto;background:var(--cream2);border:1px solid var(--line);border-radius:22px;padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.endcard .big{font-size:34px;font-weight:800;margin:6px 0}
+.endcard .starline{font-size:44px;letter-spacing:6px;direction:ltr;color:#DDD2B9;margin:6px 0}
+.endcard .starline i{font-style:normal;display:inline-block;animation:pop .4s ease both}
+.endcard .starline i.on{color:var(--gold);text-shadow:0 4px 10px rgba(242,183,5,.35)}
+.endcard .msg{font-size:16px;color:var(--ink2);margin:6px 0 16px}
+.endcard .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.winner{margin:10px auto 0;max-width:420px;border-radius:16px;padding:12px;font-weight:800;font-size:18px}
+
+/* misc */
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.footnote{text-align:center;font-size:12px;color:var(--ink2);margin-top:22px}
+.footnote button{text-decoration:underline;font-size:12px;color:var(--ink2)}
+@media (max-width:520px){
+  .wrap{padding:10px 10px 30px}
+  .hero h1{font-size:22px}
+  .qcard .qs{font-size:20px}
+  .opt{font-size:17px;padding:13px 8px}
+  .stage{padding:13px;border-radius:18px}
+  .tile{font-size:16px;padding:8px 11px}
+  .sortcard,.tfcard{font-size:19px}
+  .topbar{padding:8px;gap:5px;flex-wrap:nowrap}
+  .topbar .tb-title{font-size:12.5px;min-width:0;white-space:normal;line-height:1.15;max-height:2.4em;overflow:hidden}
+  .iconbtn{width:32px;height:32px;font-size:15px;border-radius:10px;flex:none}
+  .chip{padding:4px 7px;font-size:11px;flex:none}
+  .chip b{font-size:12.5px}
+  .track{height:62px}
+  .hero .tot span{font-size:12.5px}
+  .buckets{gap:8px}
+  .bucket{padding:11px 7px}
+  .bucket .bl{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- ============ HOME ============ -->
+<section id="home" class="screen on">
+  <div class="hero">
+    <h1>قواعد الإنجليزي — العب واتعلم 🚀</h1>
+    <p>كل القواعد اللي خدناها مع بعض في لعبة واحدة. اختار صح، رتّب الجملة، وفرّق بينهم.</p>
+    <div class="brand">MR MOHAMED ELKAZAZ</div>
+    <div class="tot">
+      <span>⭐ <b id="totStars">٠</b> من <span id="totMax">١١٧</span> نجمة</span>
+      <span id="totUnits">0 وحدة</span>
+      <span id="totGames">0 لعبة</span>
+    </div>
+  </div>
+
+  <div class="modeseg" id="modeSeg" role="tablist" aria-label="طريقة اللعب">
+    <button data-mode="solo" class="on" role="tab" aria-selected="true">👤 فردي</button>
+    <button data-mode="teams" role="tab" aria-selected="false">🔴🔵 تحدي فريقين</button>
+  </div>
+  <div class="hintline" id="modeHint">اختار وحدة، وبعدين اختار لعبة من التلاتة. كل إجابة صح = ١٠ نقاط.</div>
+
+  <div class="grid" id="unitGrid"></div>
+
+  <div class="footnote">
+    يعمل أوفلاين — مفيش أي نت مطلوب. التقدم محفوظ على الجهاز.<br>
+    <button id="resetBtn">امسح التقدم</button>
+  </div>
+</section>
+
+<!-- ============ UNIT ============ -->
+<section id="unit" class="screen">
+  <div class="topbar">
+    <button class="iconbtn" data-back="home" aria-label="رجوع">→</button>
+    <div class="tb-title" id="unitTitle">الوحدة</div>
+    <div class="chip" id="unitStarsChip">⭐ 0/9</div>
+  </div>
+  <div class="ruler" id="ruleCard"></div>
+  <div class="bigbtns" id="gameBtns"></div>
+  <div class="hintline" style="text-align:center;margin-top:16px">الألعاب التلاتة مختلفة عن بعض — جرّبهم كلهم عشان تاخد الـ٣ نجوم.</div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="game" class="screen">
+  <div class="topbar">
+    <button class="iconbtn" id="backBtn" aria-label="رجوع">→</button>
+    <div class="tb-title" id="gameTitle">اللعبة</div>
+    <div class="chip" id="scoreChip" dir="ltr">🏆 <b>0</b></div>
+    <div class="chip" id="timerChip" dir="ltr">⏱ <b>25</b></div>
+    <button class="iconbtn" id="soundBtn" aria-label="الصوت" title="الصوت">🔊</button>
+    <button class="iconbtn" id="clockBtn" aria-label="المؤقت" title="المؤقت">⏰</button>
+  </div>
+  <div class="teams" id="teamBar" style="display:none"></div>
+  <div class="stage">
+    <div class="qmeta">
+      <span class="lvl" id="qLevel">سؤال 1</span>
+      <span id="qCount">1 / 6</span>
+    </div>
+    <div class="pbar"><i id="pbar" style="width:0%"></i></div>
+    <div id="stageBody"></div>
+  </div>
+  <div class="kbdhint" id="kbdHint"></div>
+</section>
+
+<!-- ============ END ============ -->
+<section id="end" class="screen">
+  <div class="endcard" id="endCard"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+</div><!-- /wrap -->
+<script>
+/* ================= DATA 1: units 1-4 ================= */
+window.UNITS = window.UNITS || [];
+window.UNITS.push(
+{
+  id:"verb-to-be", icon:"🅰️", ar:"فعل الكينونة", en:"Verb to be", color:"teal",
+  formula:["I am — He / She / It is","You / We / They are","Neg: am not — isn't — aren't","Q: Am I…? Is he…? Are they…?"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ a teacher.", opts:["am","is","are","be"], a:0, why:"مع I بنستخدم am دايماً: I am a teacher."},
+      {q:"She ___ my sister.", opts:["am","is","are","be"], a:1, why:"he / she / it بياخدوا is."},
+      {q:"They ___ at school now.", opts:["am","is","are","be"], a:2, why:"you / we / they بياخدوا are."},
+      {q:"___ you ready?", opts:["Am","Is","Are","Be"], a:2, why:"في السؤال بنقدّم الفعل: Are you ready?"},
+      {q:"He ___ not here today.", opts:["am","is","are","be"], a:1, why:"النفي: is + not = isn't. He isn't here."},
+      {q:"My father and I ___ at home.", opts:["am","is","are","be"], a:2, why:"father and I = we، فبناخد are."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا طالب.", words:["I","am","a","student"], why:"I + am + a + الاسم."},
+      {ar:"هي معلمة.", words:["She","is","a","teacher"], why:"She + is."},
+      {ar:"هم أصحابي.", words:["They","are","my","friends"], why:"They + are."},
+      {ar:"هو مش في البيت.", words:["He","is","not","at","home"], why:"النفي بنحط not بعد is."},
+      {ar:"إنت جاهز؟", words:["Are","you","ready?"], why:"السؤال بيبدأ بالفعل: Are you…?"}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"am / is", hint:"I — he / she / it"},{label:"are", hint:"you / we / they"}],
+      qs:[
+      {t:"I am nine years old.", b:0, why:"I + am."},
+      {t:"She is my teacher.", b:0, why:"She + is."},
+      {t:"They are in the classroom.", b:1, why:"They + are."},
+      {t:"It is a big school.", b:0, why:"It + is."},
+      {t:"You are my friend.", b:1, why:"You + are."},
+      {t:"We are happy today.", b:1, why:"We + are."},
+      {t:"He is my brother.", b:0, why:"He + is."},
+      {t:"My friends are here.", b:1, why:"My friends = they → are."}
+    ]}
+  ]
+},
+{
+  id:"have-has", icon:"🎒", ar:"have / has", en:"Have / Has + negatives", color:"teal",
+  formula:["I / You / We / They have","He / She / It has","Neg: don't have — doesn't have","Q: Do you have…? Does she have…?"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"She ___ a red bag.", opts:["have","has","haves","having"], a:1, why:"She + has."},
+      {q:"I ___ two brothers.", opts:["have","has","haves","having"], a:0, why:"I + have."},
+      {q:"He ___ have a car.", opts:["don't","doesn't","isn't","not"], a:1, why:"He → doesn't have."},
+      {q:"We ___ a big house.", opts:["have","has","haves","having"], a:0, why:"We + have."},
+      {q:"My cat ___ four legs.", opts:["have","has","haves","having"], a:1, why:"My cat = it → has."},
+      {q:"___ you have a pen?", opts:["Do","Does","Are","Is"], a:0, why:"you → Do you have…?"}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"عندي كلب.", words:["I","have","a","dog"], why:"I + have."},
+      {ar:"هي عندها كتاب.", words:["She","has","a","book"], why:"She + has."},
+      {ar:"هو معندوش عجلة.", words:["He","does","not","have","a","bike"], why:"does not have = معندوش."},
+      {ar:"عندنا حديقة كبيرة.", words:["We","have","a","big","garden"], why:"We + have."},
+      {ar:"عندك إخوات؟", words:["Do","you","have","brothers?"], why:"السؤال بيبدأ بـ Do مع you."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"have", hint:"I / you / we / they"},{label:"has", hint:"he / she / it"}],
+      qs:[
+      {t:"I have a new bag.", b:0, why:"I + have."},
+      {t:"She has long hair.", b:0===1?0:1, why:"She + has."},
+      {t:"They have a nice teacher.", b:0, why:"They + have."},
+      {t:"He has a blue pen.", b:1, why:"He + has."},
+      {t:"We have English today.", b:0, why:"We + have."},
+      {t:"It has a long tail.", b:1, why:"It + has."},
+      {t:"You have a big family.", b:0, why:"You + have."},
+      {t:"My brother has a bike.", b:1, why:"My brother = he → has."}
+    ]}
+  ]
+},
+{
+  id:"there-is-are", icon:"🏠", ar:"There is / There are", en:"There is / There are", color:"teal",
+  formula:["There is + اسم واحد","There are + جمع","Neg: There isn't / There aren't","Q: Is there…? Are there…?"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"___ a book on the table.", opts:["There is","There are","There have","It is"], a:0, why:"a book = واحد → There is."},
+      {q:"___ four chairs in the room.", opts:["There is","There are","There have","It is"], a:1, why:"four chairs = جمع → There are."},
+      {q:"___ a cat under the chair.", opts:["There is","There are","There have","It is"], a:0, why:"a cat = واحد → There is."},
+      {q:"___ many students in the class.", opts:["There is","There are","There have","It is"], a:1, why:"many students = جمع → There are."},
+      {q:"___ two windows in my room.", opts:["There is","There are","There have","It is"], a:1, why:"two windows = جمع → There are."},
+      {q:"___ any milk in the fridge?", opts:["Is there","Are there","There is","Has there"], a:0, why:"milk كمية مش بنعدها → Is there…?"}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"في كتاب على الترابيزة.", words:["There","is","a","book","on","the","table"], why:"There is + واحد."},
+      {ar:"في أربع كراسي في الفصل.", words:["There","are","four","chairs","in","the","class"], why:"There are + جمع."},
+      {ar:"في قطة تحت الكرسي.", words:["There","is","a","cat","under","the","chair"], why:"There is + واحد."},
+      {ar:"في ناس كتير في الشارع.", words:["There","are","many","people","in","the","street"], why:"people = جمع → There are."},
+      {ar:"في مدرسة جنب بيتنا.", words:["There","is","a","school","next","to","our","house"], why:"There is + واحد."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"There is", hint:"اسم واحد"},{label:"There are", hint:"جمع"}],
+      qs:[
+      {t:"There is a pen in my bag.", b:0, why:"a pen = واحد."},
+      {t:"There are three books on the desk.", b:1, why:"three books = جمع."},
+      {t:"There is a big tree in the garden.", b:0, why:"a tree = واحد."},
+      {t:"There are two cats under the table.", b:1, why:"two cats = جمع."},
+      {t:"There is an apple in the fridge.", b:0, why:"an apple = واحد."},
+      {t:"There are many cars in the street.", b:1, why:"many cars = جمع."},
+      {t:"There is a teacher in the class.", b:0, why:"a teacher = واحد."},
+      {t:"There are five boys in the team.", b:1, why:"five boys = جمع."}
+    ]}
+  ]
+},
+{
+  id:"demonstratives", icon:"👉", ar:"This / That / These / Those", en:"Demonstratives", color:"teal",
+  formula:["This = ده / دي (قريب، واحد)","These = دول (قريب، جمع)","That = دا / دي (بعيد، واحد)","Those = دول (بعيد، جمع)"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"___ is my pen. (قريب)", opts:["This","That","These","Those"], a:0, why:"قريب + واحد → This."},
+      {q:"___ are my books. (قريب)", opts:["This","These","That","Those"], a:1, why:"قريب + جمع → These."},
+      {q:"___ is my school. (بعيد)", opts:["This","These","That","Those"], a:2, why:"بعيد + واحد → That."},
+      {q:"___ are my friends. (بعيد)", opts:["This","These","That","Those"], a:3, why:"بعيد + جمع → Those."},
+      {q:"___ shoes are new. (قريبين)", opts:["This","These","That","Those"], a:1, why:"shoes جمع وقريبين → These."},
+      {q:"Look at ___ bird in the sky. (بعيد)", opts:["this","these","that","those"], a:2, why:"بعيد + واحد → that."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"ده كتابي.", words:["This","is","my","book"], why:"This + is + واحد."},
+      {ar:"دول أصحابي.", words:["These","are","my","friends"], why:"These + are + جمع."},
+      {ar:"دا بيتنا. (بعيد)", words:["That","is","our","house"], why:"بعيد + واحد → That is."},
+      {ar:"دوك الأولاد هناك. (بعيد)", words:["Those","are","the","boys"], why:"بعيد + جمع → Those are."},
+      {ar:"دي عربيتي.", words:["This","is","my","car"], why:"قريب + واحد → This is."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"قريب — this / these", hint:"جنبي"},{label:"بعيد — that / those", hint:"مش جنبي"}],
+      qs:[
+      {t:"This is my bag.", b:0, why:"قريب → this."},
+      {t:"That is a big tree.", b:1, why:"بعيد → that."},
+      {t:"These are my shoes.", b:0, why:"قريب وجمع → these."},
+      {t:"Those are my friends.", b:1, why:"بعيد وجمع → those."},
+      {t:"This boy is my brother.", b:0, why:"قريب → this."},
+      {t:"That car is red.", b:1, why:"بعيد → that."},
+      {t:"These books are new.", b:0, why:"قريب وجمع → these."},
+      {t:"Those girls are in my class.", b:1, why:"بعيد وجمع → those."}
+    ]}
+  ]
+}
+);
+/* ================= DATA 2: units 5-8 ================= */
+window.UNITS = window.UNITS || [];
+window.UNITS.push(
+{
+  id:"can-cant", icon:"💪", ar:"can / can't", en:"Can / Can't (ability)", color:"teal",
+  formula:["I / you / he / she / it / we / they can + فعل","Neg: can't = cannot","Q: Can you…? — Yes, I can / No, I can't","بعد can الفعل بيفضل زي ما هو (من غير to ومن غير s)"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ swim very well.", opts:["can","cans","can to","am can"], a:0, why:"can مش بتاخد s ولا to."},
+      {q:"She ___ ride a bike. (مش عارفة)", opts:["can","can't","cans","not can"], a:1, why:"can't = مش قادرة."},
+      {q:"___ you play football?", opts:["Can","Do","Are","Is"], a:0, why:"السؤال عن القدرة بيبدأ بـ Can."},
+      {q:"Birds ___ fly.", opts:["can","can't","cans","to can"], a:0, why:"الطيور بتعرف تطير → can."},
+      {q:"He ___ speak English well.", opts:["can","cans","can to","is can"], a:0, why:"he + can (من غير s)."},
+      {q:"Fish ___ walk.", opts:["can","can't","cans","to can"], a:1, why:"السمك مبيعرفش يمشي → can't."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا أعرف أعوم.", words:["I","can","swim"], why:"I + can + الفعل."},
+      {ar:"هو مش عارف يلعب تنس.", words:["He","can't","play","tennis"], why:"can't + الفعل."},
+      {ar:"هي تعرف ترسم؟", words:["Can","she","draw?"], why:"السؤال: Can + الفاعل + الفعل."},
+      {ar:"إحنا مش عارفين نطير.", words:["We","can't","fly"], why:"can't + الفعل."},
+      {ar:"القطط تعرف تجري بسرعة.", words:["Cats","can","run","fast"], why:"Cats = they + can."}
+    ]},
+    {type:"tf", name:"صح ولا غلط", icon:"⚡", secs:20, qs:[
+      {t:"She can sings well.", ok:false, fix:"She can sing well.", why:"بعد can الفعل بيفضل من غير s."},
+      {t:"I can swim.", ok:true, fix:"", why:"صح: can + الفعل."},
+      {t:"He can't to swim.", ok:false, fix:"He can't swim.", why:"بعد can / can't مفيش to."},
+      {t:"Can you help me?", ok:true, fix:"", why:"صح: سؤال بـ Can + الفاعل + الفعل."},
+      {t:"They can play football.", ok:true, fix:"", why:"صح: they + can."},
+      {t:"Birds can't fly.", ok:false, fix:"Birds can fly.", why:"الطيور بتطير فعلاً، فالجملة غلط."},
+      {t:"She cans cook.", ok:false, fix:"She can cook.", why:"can مبتاخدش s مع he / she / it."},
+      {t:"We can go now.", ok:true, fix:"", why:"صح: we + can + الفعل."}
+    ]}
+  ]
+},
+{
+  id:"present-simple", icon:"🔁", ar:"المضارع البسيط", en:"Present Simple", color:"teal",
+  formula:["I / You / We / They + الفعل","He / She / It + الفعل + s / es","Neg: don't / doesn't + الفعل","Q: Do / Does + الفاعل + الفعل"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"She ___ football every day.", opts:["play","plays","playing","played"], a:1, why:"She → الفعل + s."},
+      {q:"I ___ to school by bus.", opts:["go","goes","going","went"], a:0, why:"I + الفعل من غير s."},
+      {q:"He ___ TV at night.", opts:["watch","watches","watching","watched"], a:1, why:"he + es بعد ch → watches."},
+      {q:"They ___ English on Sunday.", opts:["study","studies","studying","studied"], a:0, why:"They + الفعل من غير s."},
+      {q:"It ___ a lot in winter.", opts:["rain","rains","raining","rained"], a:1, why:"It + rains."},
+      {q:"He ___ like fish.", opts:["don't","doesn't","isn't","not"], a:1, why:"he → doesn't + الفعل الأصلي."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"هي بتلعب كورة كل يوم.", words:["She","plays","football","every","day"], why:"She + plays."},
+      {ar:"أنا بروح المدرسة بالباص.", words:["I","go","to","school","by","bus"], why:"I + go."},
+      {ar:"هو مبيحبش السمك.", words:["He","does","not","like","fish"], why:"doesn't + الفعل الأصلي like."},
+      {ar:"إحنا بندرس إنجليزي.", words:["We","study","English"], why:"We + study."},
+      {ar:"بابا بيصحى بدري.", words:["My","father","gets","up","early"], why:"My father = he → gets up."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"he / she / it + s", hint:"الفعل بياخد s"},{label:"I / you / we / they", hint:"الفعل من غير s"}],
+      qs:[
+      {t:"She plays tennis.", b:0, why:"She + plays."},
+      {t:"I go to school.", b:1, why:"I + go."},
+      {t:"He watches TV.", b:0, why:"He + watches."},
+      {t:"They study English.", b:1, why:"They + study."},
+      {t:"My mother cooks well.", b:0, why:"My mother = she → cooks."},
+      {t:"We like apples.", b:1, why:"We + like."},
+      {t:"It rains a lot.", b:0, why:"It + rains."},
+      {t:"You speak fast.", b:1, why:"You + speak."}
+    ]}
+  ]
+},
+{
+  id:"present-continuous", icon:"⏳", ar:"المضارع المستمر", en:"Present Continuous", color:"teal",
+  formula:["I am + فعل + ing","He / She / It is + فعل + ing","You / We / They are + فعل + ing","Neg: am not / isn't / aren't + ing — Q: Are you…?"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"She ___ reading now.", opts:["am","is","are","be"], a:1, why:"She + is + ing."},
+      {q:"They ___ playing football.", opts:["am","is","are","be"], a:2, why:"They + are + ing."},
+      {q:"I ___ writing a letter.", opts:["am","is","are","be"], a:0, why:"I + am + ing."},
+      {q:"He is ___ his homework.", opts:["do","does","doing","did"], a:2, why:"بعد is بنحط الفعل + ing."},
+      {q:"Look! The baby ___.", opts:["sleep","sleeps","is sleeping","slept"], a:2, why:"الحدث دلوقتي → is sleeping."},
+      {q:"We ___ watching TV.", opts:["am not","is not","are not","not"], a:2, why:"We + are not + ing."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا بذاكر دلوقتي.", words:["I","am","studying","now"], why:"I am + studying."},
+      {ar:"هي بتطبخ.", words:["She","is","cooking"], why:"She is + cooking."},
+      {ar:"هم بيلعبوا في الحديقة.", words:["They","are","playing","in","the","garden"], why:"They are + playing."},
+      {ar:"هو مش بينام.", words:["He","is","not","sleeping"], why:"is not + ing."},
+      {ar:"إنت بتقرأ كتاب؟", words:["Are","you","reading","a","book?"], why:"السؤال: Are + you + ing."}
+    ]},
+    {type:"tf", name:"صح ولا غلط", icon:"⚡", secs:20, qs:[
+      {t:"She is read a book.", ok:false, fix:"She is reading a book.", why:"بعد is لازم الفعل + ing."},
+      {t:"They are playing now.", ok:true, fix:"", why:"صح: are + playing."},
+      {t:"I am go to school.", ok:false, fix:"I am going to school.", why:"ناقص ing."},
+      {t:"He is sleeping.", ok:true, fix:"", why:"صح: is + sleeping."},
+      {t:"We are watch TV.", ok:false, fix:"We are watching TV.", why:"ناقص ing."},
+      {t:"The baby is crying.", ok:true, fix:"", why:"صح: is + crying."},
+      {t:"You is my friend.", ok:false, fix:"You are my friend.", why:"you + are مش is."},
+      {t:"It is raining now.", ok:true, fix:"", why:"صح: is + raining."}
+    ]}
+  ]
+},
+{
+  id:"past-simple", icon:"📅", ar:"الماضي البسيط", en:"Past Simple", color:"teal",
+  formula:["Regular: فعل + ed (play → played)","Irregular: بيتغير (go → went, buy → bought)","Neg: didn't + الفعل الأصلي","Q: Did + الفاعل + الفعل الأصلي"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ to the park yesterday.", opts:["go","goes","went","going"], a:2, why:"yesterday → ماضي: go → went."},
+      {q:"She ___ TV last night.", opts:["watch","watches","watched","watching"], a:2, why:"last night → watch + ed."},
+      {q:"They ___ football last Friday.", opts:["play","plays","played","playing"], a:2, why:"last Friday → play + ed."},
+      {q:"He ___ a new phone last week.", opts:["buy","buys","bought","buying"], a:2, why:"buy ماضيها bought."},
+      {q:"We ___ at home yesterday.", opts:["was","were","are","is"], a:1, why:"we + were."},
+      {q:"She ___ not come to school.", opts:["do","does","did","was"], a:2, why:"النفي: didn't + الفعل الأصلي come."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا رحت المدرسة امبارح.", words:["I","went","to","school","yesterday"], why:"go → went."},
+      {ar:"هي شافت فيلم امبارح.", words:["She","watched","a","film","yesterday"], why:"watch → watched."},
+      {ar:"هم لعبوا كورة.", words:["They","played","football"], why:"play → played."},
+      {ar:"هو اشترى عجلة جديدة.", words:["He","bought","a","new","bike"], why:"buy → bought."},
+      {ar:"إحنا مش رحنا.", words:["We","did","not","go"], why:"didn't + go (مش went)."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"regular (+ed)", hint:"بياخد ed"},{label:"irregular", hint:"بيتغير شكله"}],
+      qs:[
+      {t:"We played football yesterday.", b:0, why:"play → played (regular)."},
+      {t:"She went to Cairo.", b:1, why:"go → went (irregular)."},
+      {t:"He watched a film.", b:0, why:"watch → watched (regular)."},
+      {t:"They bought a car.", b:1, why:"buy → bought (irregular)."},
+      {t:"I visited my uncle.", b:0, why:"visit → visited (regular)."},
+      {t:"We saw a big bird.", b:1, why:"see → saw (irregular)."},
+      {t:"She studied English.", b:0, why:"study → studied (regular)."},
+      {t:"He ate an apple.", b:1, why:"eat → ate (irregular)."}
+    ]}
+  ]
+}
+);
+/* ================= DATA 3: units 9-13 ================= */
+window.UNITS = window.UNITS || [];
+window.UNITS.push(
+{
+  id:"past-continuous", icon:"🎬", ar:"الماضي المستمر", en:"Past Continuous", color:"teal",
+  formula:["I / He / She / It was + فعل + ing","You / We / They were + فعل + ing","Neg: wasn't / weren't + ing","Q: Were you…? What were you doing?"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ reading when he came.", opts:["was","were","am","is"], a:0, why:"I + was + ing."},
+      {q:"They ___ playing at 5 o'clock.", opts:["was","were","are","is"], a:1, why:"They + were + ing."},
+      {q:"She ___ cooking when the phone rang.", opts:["was","were","is","are"], a:0, why:"She + was + ing."},
+      {q:"We ___ not sleeping at 10.", opts:["was","were","am","is"], a:1, why:"We + were not + ing."},
+      {q:"What ___ you doing yesterday?", opts:["was","were","are","is"], a:1, why:"you + were في السؤال."},
+      {q:"He ___ walking home at 6.", opts:["was","were","is","are"], a:0, why:"He + was + ing."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا كنت بذاكر لما هو جه.", words:["I","was","studying","when","he","came"], why:"was + studying."},
+      {ar:"هم كانوا بيلعبوا.", words:["They","were","playing"], why:"were + playing."},
+      {ar:"هي كانت بتطبخ.", words:["She","was","cooking"], why:"was + cooking."},
+      {ar:"إحنا مش كنا بنام.", words:["We","were","not","sleeping"], why:"were not + ing."},
+      {ar:"إنت كنت بتعمل إيه؟", words:["What","were","you","doing?"], why:"What + were + you + doing."}
+    ]},
+    {type:"tf", name:"صح ولا غلط", icon:"⚡", secs:20, qs:[
+      {t:"She was cook dinner.", ok:false, fix:"She was cooking dinner.", why:"بعد was لازم الفعل + ing."},
+      {t:"They were playing football.", ok:true, fix:"", why:"صح: were + playing."},
+      {t:"I was watched TV.", ok:false, fix:"I was watching TV.", why:"بنحط watching مش watched."},
+      {t:"He was reading a book.", ok:true, fix:"", why:"صح: was + reading."},
+      {t:"We was at school.", ok:false, fix:"We were at school.", why:"we + were مش was."},
+      {t:"You were sleeping.", ok:true, fix:"", why:"صح: you + were."},
+      {t:"It was raining.", ok:true, fix:"", why:"صح: it + was + raining."},
+      {t:"They was playing.", ok:false, fix:"They were playing.", why:"they + were."}
+    ]}
+  ]
+},
+{
+  id:"present-perfect", icon:"✅", ar:"المضارع التام", en:"Present Perfect", color:"teal",
+  formula:["I / You / We / They have + التالتة","He / She / It has + التالتة","Neg: haven't / hasn't + التالتة","Q: Have you ever…? — for / since / just / yet"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ finished my homework.", opts:["have","has","had","am"], a:0, why:"I + have + finished."},
+      {q:"She ___ visited Cairo.", opts:["have","has","had","is"], a:1, why:"She + has + visited."},
+      {q:"They ___ not eaten yet.", opts:["have","has","had","are"], a:0, why:"They + have not + eaten."},
+      {q:"___ you ever been to Alexandria?", opts:["Have","Has","Did","Are"], a:0, why:"you + Have you ever…?"},
+      {q:"He ___ just arrived.", opts:["have","has","had","is"], a:1, why:"He + has just arrived."},
+      {q:"We ___ lived here for five years.", opts:["have","has","had","are"], a:0, why:"We + have lived."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا خلصت واجبي.", words:["I","have","finished","my","homework"], why:"have + التالتة finished."},
+      {ar:"هي زارت القاهرة.", words:["She","has","visited","Cairo"], why:"has + visited."},
+      {ar:"هم لسه ماكلوش.", words:["They","have","not","eaten","yet"], why:"have not + eaten + yet."},
+      {ar:"هو وصل حالاً.", words:["He","has","just","arrived"], why:"has just arrived."},
+      {ar:"إحنا ساكنين هنا ٥ سنين.", words:["We","have","lived","here","for","five","years"], why:"have lived + for."}
+    ]},
+    {type:"tf", name:"صح ولا غلط", icon:"⚡", secs:20, qs:[
+      {t:"She have finished.", ok:false, fix:"She has finished.", why:"She + has."},
+      {t:"I has seen it.", ok:false, fix:"I have seen it.", why:"I + have."},
+      {t:"They have eaten.", ok:true, fix:"", why:"صح: have + eaten."},
+      {t:"He has went to school.", ok:false, fix:"He has gone to school.", why:"بعد has بنستخدم gone مش went."},
+      {t:"We have lived here for two years.", ok:true, fix:"", why:"صح: have lived + for."},
+      {t:"I have never been to London.", ok:true, fix:"", why:"صح: have never been."},
+      {t:"She has just arrived.", ok:true, fix:"", why:"صح: has just arrived."},
+      {t:"They has not come.", ok:false, fix:"They have not come.", why:"they + have."}
+    ]}
+  ]
+},
+{
+  id:"will-future", icon:"🔮", ar:"المستقبل بـ will", en:"Will (Future)", color:"teal",
+  formula:["I / you / he / she / it / we / they will + الفعل","Neg: will not = won't + الفعل","Q: Will you…? — Yes, I will / No, I won't","بعد will الفعل بيفضل زي ما هو (من غير to ومن غير s)"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ call you tomorrow.", opts:["will","wills","am","do"], a:0, why:"will + الفعل."},
+      {q:"She ___ not come today.", opts:["will","wills","is","does"], a:0, why:"will not = won't."},
+      {q:"___ you help me?", opts:["Will","Do","Are","Is"], a:0, why:"السؤال: Will you…?"},
+      {q:"They ___ visit us next week.", opts:["will","wills","are","do"], a:0, why:"will + الفعل."},
+      {q:"It ___ rain tomorrow.", opts:["will","wills","is","does"], a:0, why:"will + rain."},
+      {q:"He will ___ football.", opts:["play","plays","playing","played"], a:0, why:"بعد will الفعل بيفضل زي ما هو."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا هكلمك بكرة.", words:["I","will","call","you","tomorrow"], why:"will + call."},
+      {ar:"هي مش هتيجي.", words:["She","will","not","come"], why:"will not + come."},
+      {ar:"هتساعدني؟", words:["Will","you","help","me?"], why:"Will + you + الفعل."},
+      {ar:"هم هيزورونا الأسبوع الجاي.", words:["They","will","visit","us","next","week"], why:"will + visit."},
+      {ar:"هو هيلعب كورة.", words:["He","will","play","football"], why:"will + play (من غير s)."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"will", hint:"هيعمل"},{label:"won't", hint:"مش هيعمل"}],
+      qs:[
+      {t:"I will call you.", b:0, why:"will = هكلمك."},
+      {t:"She won't come.", b:1, why:"won't = مش هتيجي."},
+      {t:"They will visit us.", b:0, why:"will = هيزورونا."},
+      {t:"He won't eat now.", b:1, why:"won't = مش هياكل."},
+      {t:"It will rain.", b:0, why:"will = هتمطر."},
+      {t:"We won't be late.", b:1, why:"won't = مش هنتأخر."},
+      {t:"You will like it.", b:0, why:"will = هتحبها."},
+      {t:"They won't forget.", b:1, why:"won't = مش هينسوا."}
+    ]}
+  ]
+},
+{
+  id:"should-shouldnt", icon:"💡", ar:"should / shouldn't", en:"Should / Shouldn't (advice)", color:"teal",
+  formula:["You should + الفعل = لازم / من الأفضل","You shouldn't + الفعل = مينفعش","Q: Should I…? — Yes, you should / No, you shouldn't","بعد should الفعل بيفضل زي ما هو"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"You ___ drink water. (مهم للصحة)", opts:["should","shouldn't","shoulds","are"], a:0, why:"نصيحة بالإيجاب → should."},
+      {q:"He ___ eat too many sweets. (مش صحي)", opts:["should","shouldn't","shoulds","is"], a:1, why:"نصيحة بالسلب → shouldn't."},
+      {q:"___ I see a doctor?", opts:["Should","Do","Am","Is"], a:0, why:"طلب نصيحة: Should I…?"},
+      {q:"We ___ study for the test. (مهم)", opts:["should","shouldn't","shoulds","do"], a:0, why:"should + الفعل."},
+      {q:"You ___ sleep late. (مش صحي)", opts:["should","shouldn't","shoulds","are"], a:1, why:"السهر مش صحي → shouldn't."},
+      {q:"She ___ take her medicine. (مهم)", opts:["should","shouldn't","shoulds","is"], a:0, why:"should + الفعل."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"لازم تشرب مية.", words:["You","should","drink","water"], why:"should + drink."},
+      {ar:"متاكلش حلويات كتير.", words:["You","shouldn't","eat","too","many","sweets"], why:"shouldn't + eat."},
+      {ar:"لازم نذاكر.", words:["We","should","study"], why:"should + study."},
+      {ar:"هو مينفعش يسهر.", words:["He","shouldn't","stay","up","late"], why:"shouldn't + stay up."},
+      {ar:"أروح للدكتور؟", words:["Should","I","see","a","doctor?"], why:"Should + I + الفعل."}
+    ]},
+    {type:"sort", name:"فرّق بينهم", icon:"🗂️", secs:30,
+      buckets:[{label:"should", hint:"لازم / من الأفضل"},{label:"shouldn't", hint:"مينفعش"}],
+      qs:[
+      {t:"You should sleep early.", b:0, why:"نصيحة إيجابية."},
+      {t:"He shouldn't smoke.", b:1, why:"نصيحة سلبية."},
+      {t:"We should help.", b:0, why:"لازم نساعد."},
+      {t:"She shouldn't run here.", b:1, why:"مينفعش تجري هنا."},
+      {t:"You should eat fruit.", b:0, why:"من الأفضل تاكل فاكهة."},
+      {t:"They shouldn't shout.", b:1, why:"مينفعش يعيطوا."},
+      {t:"I should study.", b:0, why:"لازم أذاكر."},
+      {t:"He shouldn't eat a lot.", b:1, why:"مينفعش ياكل كتير."}
+    ]}
+  ]
+},
+{
+  id:"would-like", icon:"🍵", ar:"would like", en:"Would like (polite wants)", color:"teal",
+  formula:["I would like + اسم / to + فعل = عايز","Would you like…? = تحب…؟ (عرض مؤدب)","would like = عايز (أدب أكتر من want)","بعد would like بنستخدم to قبل الفعل"],
+  games:[
+    {type:"quiz", name:"اختار الصح", icon:"🎯", secs:25, qs:[
+      {q:"I ___ like a cup of tea.", opts:["would","will","am","do"], a:0, why:"would like = عايز."},
+      {q:"___ you like some juice?", opts:["Would","Do","Are","Will"], a:0, why:"العرض المؤدب: Would you like…?"},
+      {q:"She would like ___ apple.", opts:["a","an","some","two"], a:1, why:"apple بتبدأ بحرف متحرك → an."},
+      {q:"They ___ like to go home.", opts:["would","will","are","do"], a:0, why:"would like to + الفعل."},
+      {q:"He would like ___ play.", opts:["to","for","at","in"], a:0, why:"قبل الفعل بنحط to."},
+      {q:"We would like ___ water.", opts:["some","a","an","any"], a:0, why:"water كمية → some."}
+    ]},
+    {type:"build", name:"رتّب الجملة", icon:"🧩", secs:45, qs:[
+      {ar:"أنا عايز كوباية شاي.", words:["I","would","like","a","cup","of","tea"], why:"would like + اسم."},
+      {ar:"هي عايزة تفاحة.", words:["She","would","like","an","apple"], why:"an قبل apple."},
+      {ar:"إنت عايز عصير؟", words:["Would","you","like","some","juice?"], why:"Would you like…?"},
+      {ar:"هم عايزين يروحوا.", words:["They","would","like","to","go"], why:"would like to + go."},
+      {ar:"إحنا عايزين مية.", words:["We","would","like","some","water"], why:"some + water."}
+    ]},
+    {type:"tf", name:"صح ولا غلط", icon:"⚡", secs:20, qs:[
+      {t:"I would like a cup of tea.", ok:true, fix:"", why:"صح: would like + اسم."},
+      {t:"She would likes an apple.", ok:false, fix:"She would like an apple.", why:"would like مبتاخدش s."},
+      {t:"Would you like some water?", ok:true, fix:"", why:"صح: عرض مؤدب."},
+      {t:"He would like play.", ok:false, fix:"He would like to play.", why:"قبل الفعل لازم to."},
+      {t:"They would like to go.", ok:true, fix:"", why:"صح: would like to + go."},
+      {t:"We would like some juice.", ok:true, fix:"", why:"صح: some + juice."},
+      {t:"I would like an orange.", ok:true, fix:"", why:"صح: an + orange."},
+      {t:"Would you likes tea?", ok:false, fix:"Would you like tea?", why:"بعد Would الفعل من غير s."}
+    ]}
+  ]
+}
+);
+/* ================= ENGINE ================= */
+(function(){
+"use strict";
+var UNITS = window.UNITS || [];
+var LS = "mge_v1";
+
+var S = {
+  mode:"solo", unit:null, gi:0, game:null, qs:[], i:0,
+  score:0, team:[0,0], turn:0, answered:false, correct:0, total:0,
+  sound:true, timerOn:true, timeLeft:0, timerId:null, mixed:false, streak:0
+};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function ar(n){
+  return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+}
+function bidi(s){
+  return esc(s).replace(/([A-Za-z][A-Za-z0-9'’,\.\?\! ]*[A-Za-z0-9\.\?\!])/g,'<span dir="ltr">$1</span>');
+}
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+/* ---------- progress ---------- */
+function loadProgress(){
+  try{ var raw=localStorage.getItem(LS); if(raw) return JSON.parse(raw)||{}; }catch(e){}
+  return {};
+}
+function saveProgress(p){ try{ localStorage.setItem(LS, JSON.stringify(p)); }catch(e){} }
+function starsFor(unitId, gi){
+  var p=loadProgress(); return p[unitId+"|"+gi]||0;
+}
+function setStars(unitId, gi, n){
+  var p=loadProgress(); var k=unitId+"|"+gi;
+  if((p[k]||0) < n){ p[k]=n; saveProgress(p); }
+}
+function unitStars(u){
+  var t=0; u.games.forEach(function(g,gi){ t+=starsFor(u.id,gi); }); return t;
+}
+function starHTML(n, cls){
+  var out="";
+  for(var i=1;i<=3;i++) out+='<i class="'+(i<=n?"on":"")+'">★</i>';
+  return '<span class="stars '+(cls||"")+'">'+out+'</span>';
+}
+
+/* ---------- sound ---------- */
+var actx=null;
+function ensureAudio(){
+  if(actx) return actx;
+  try{ var AC=window.AudioContext||window.webkitAudioContext; if(AC) actx=new AC(); }catch(e){}
+  return actx;
+}
+function tone(freq,dur,type,delay,vol){
+  if(!S.sound) return;
+  var c=ensureAudio(); if(!c) return;
+  try{
+    if(c.state==="suspended") c.resume();
+    var t0=c.currentTime+(delay||0);
+    var o=c.createOscillator(), g=c.createGain();
+    o.type=type||"sine"; o.frequency.setValueAtTime(freq,t0);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol||0.08,t0+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0+dur+0.02);
+  }catch(e){}
+}
+var SFX={
+  click:function(){ tone(560,0.05,"sine",0,0.05); },
+  correct:function(){ [523,659,784].forEach(function(f,i){ tone(f,0.13,"sine",i*0.07,0.08); }); },
+  wrong:function(){ tone(196,0.22,"sawtooth",0,0.05); tone(147,0.26,"sawtooth",0.1,0.05); },
+  tick:function(){ tone(920,0.03,"square",0,0.015); },
+  win:function(){ [523,659,784,1046,1318].forEach(function(f,i){ tone(f,0.18,"triangle",i*0.11,0.075); }); }
+};
+
+/* ---------- toast ---------- */
+var toastT=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove("on"); },1800);
+}
+
+/* ---------- screens ---------- */
+function show(id){
+  ["home","unit","game","end"].forEach(function(s){ $(s).classList.toggle("on", s===id); });
+  window.scrollTo(0,0);
+}
+
+/* ---------- home ---------- */
+function renderHome(){
+  var total=0, max=0, games=0;
+  UNITS.forEach(function(u){
+    u.games.forEach(function(g,gi){ max+=3; total+=starsFor(u.id,gi); games++; });
+  });
+  $("totStars").textContent=ar(total);
+  $("totMax").textContent=ar(max);
+  $("totUnits").textContent=ar(UNITS.length)+" وحدة";
+  $("totGames").textContent=ar(games)+" لعبة";
+
+  var html=UNITS.map(function(u){
+    var us=unitStars(u);
+    return '<div class="ucard" data-unit="'+u.id+'">'+
+      '<div class="uhead"><div class="ubub">'+u.icon+'</div><div>'+
+        '<h3>'+esc(u.ar)+'</h3><div class="en">'+esc(u.en)+'</div></div>'+
+        '<div class="utotal">⭐ '+ar(us)+' من ٩</div></div>'+
+      '<div class="rule">'+esc(u.formula[0])+'</div>'+
+      '<div class="glist">'+u.games.map(function(g,gi){
+        return '<button class="gbtn" data-unit="'+u.id+'" data-gi="'+gi+'">'+
+          '<span class="gt">'+g.icon+'</span><span class="gname">'+esc(g.name)+'</span>'+
+          starHTML(starsFor(u.id,gi))+'</button>';
+      }).join("")+'</div></div>';
+  }).join("");
+
+  html += '<div class="ucard" data-unit="mixed" style="border-color:#F2B705;background:linear-gradient(180deg,#FFF9E6,#FFFCF4)">'+
+    '<div class="uhead"><div class="ubub" style="background:#FFF3CC">🏆</div><div>'+
+      '<h3>التحدي الكبير</h3><div class="en">Mixed Challenge</div></div></div>'+
+    '<div class="rule" style="background:#FFF3CC;color:#7A5A00">١٠ أسئلة عشوائية من كل الوحدات</div>'+
+    '<div class="glist"><button class="gbtn" data-unit="mixed" data-gi="0">'+
+      '<span class="gt">🚀</span><span class="gname">ابدأ التحدي</span>'+starHTML(starsFor("mixed",0))+'</button></div></div>';
+
+  $("unitGrid").innerHTML=html;
+}
+
+/* ---------- unit screen ---------- */
+function openUnit(id){
+  var u=UNITS.filter(function(x){ return x.id===id; })[0];
+  if(!u) return;
+  S.unit=u;
+  $("unitTitle").textContent=u.ar;
+  $("unitStarsChip").textContent="⭐ "+ar(unitStars(u))+" من ٩";
+  $("ruleCard").innerHTML='<h2>'+esc(u.ar)+' <span style="font-size:14px;color:#5B6B70">'+esc(u.en)+'</span></h2>'+
+    '<div class="formula">'+u.formula.map(function(f){ return '<div>'+esc(f)+'</div>'; }).join("")+'</div>';
+  $("gameBtns").innerHTML=u.games.map(function(g,gi){
+    return '<button class="bigbtn" data-unit="'+u.id+'" data-gi="'+gi+'">'+
+      '<span class="bi">'+g.icon+'</span><span><span class="bt">'+esc(g.name)+'</span><br>'+
+      '<span class="bs">'+ar(g.qs.length)+' أسئلة · '+(g.type==="quiz"?"اختار من ٤":g.type==="build"?"رتّب الكلمات":g.type==="sort"?"حط كل جملة في مكانها":"صح ولا غلط")+'</span></span>'+
+      '<span class="bstars">'+starHTML(starsFor(u.id,gi)).replace('<span class="stars ">','').replace("</span>","")+'</span></button>';
+  }).join("");
+  show("unit");
+}
+
+/* ---------- timer ---------- */
+function startTimer(secs){
+  stopTimer();
+  S.timeLeft=secs;
+  $("timerChip").style.display=S.timerOn?"":"none";
+  $("timerChip").innerHTML="⏱ <b>"+ar(secs)+"</b>";
+  if(!S.timerOn) return;
+  S.timerId=setInterval(function(){
+    S.timeLeft--;
+    if(S.timeLeft<=5 && S.timeLeft>0) SFX.tick();
+    $("timerChip").innerHTML="⏱ <b>"+ar(Math.max(0,S.timeLeft))+"</b>";
+    $("timerChip").style.background = S.timeLeft<=5 ? "rgba(226,84,59,.85)" : "rgba(255,255,255,.18)";
+    if(S.timeLeft<=0){ stopTimer(); if(!S.answered) timeUp(); }
+  },1000);
+}
+function stopTimer(){
+  if(S.timerId){ clearInterval(S.timerId); S.timerId=null; }
+  $("timerChip").style.background="rgba(255,255,255,.18)";
+}
+/* ---------- game flow ---------- */
+function findUnit(id){ for(var i=0;i<UNITS.length;i++) if(UNITS[i].id===id) return UNITS[i]; return null; }
+
+function mixedQuestions(){
+  var pool=[];
+  UNITS.forEach(function(u){
+    u.games.forEach(function(g){
+      if(g.type==="quiz") g.qs.forEach(function(q){
+        pool.push({q:q.q, opts:q.opts, a:q.a, why:q.why, src:u.ar});
+      });
+    });
+  });
+  return shuffle(pool).slice(0,10);
+}
+
+function startGame(unitId, gi){
+  var u;
+  if(unitId==="mixed"){
+    S.mixed=true;
+    u={id:"mixed", ar:"التحدي الكبير", en:"Mixed Challenge"};
+    S.game={type:"quiz", name:"التحدي الكبير", icon:"🏆", secs:25, qs:mixedQuestions()};
+  }else{
+    u=findUnit(unitId); if(!u) return;
+    S.mixed=false; S.game=u.games[gi];
+  }
+  S.unit=u; S.gi=gi; S.qs=S.game.qs.slice(); S.i=0;
+  S.score=0; S.team=[0,0]; S.turn=0; S.correct=0; S.total=S.qs.length; S.streak=0;
+  $("gameTitle").textContent = S.mixed ? "التحدي الكبير" : u.ar;
+  show("game"); renderQ();
+}
+
+function renderScore(){
+  $("scoreChip").innerHTML="🏆 <b>"+ar(S.mode==="teams" ? (S.team[0]+S.team[1]) : S.score)+"</b>";
+  if(S.mode==="teams"){
+    var bar=$("teamBar");
+    bar.style.display="flex";
+    bar.innerHTML=
+      '<div class="team red '+(S.turn===0?"active":"")+'"><div class="tn">🔴 الفريق الأحمر</div><div class="tv">'+S.team[0]+'</div></div>'+
+      '<div class="team blue '+(S.turn===1?"active":"")+'"><div class="tn">🔵 الفريق الأزرق</div><div class="tv">'+S.team[1]+'</div></div>';
+  }else{
+    $("teamBar").style.display="none";
+  }
+}
+
+function renderQ(){
+  S.answered=false;
+  S.turn = (S.mode==="teams") ? (S.i % 2) : 0;
+  var g=S.game;
+  $("qLevel").textContent=S.game.name;
+  $("qCount").textContent="سؤال "+ar(S.i+1)+" من "+ar(S.total);
+  $("pbar").style.width=(S.i/S.total*100)+"%";
+  $("kbdHint").textContent = g.type==="quiz" ? "بالماوس أو الأرقام ١-٤ · Enter للسؤال اللي بعده"
+    : g.type==="build" ? "دوس على الكلمات بالترتيب · Enter للتحقق · Backspace يرجّع كلمة"
+    : g.type==="sort" ? "دوس ١ أو ٢ لاختيار الصندوق · Enter للي بعده"
+    : "١ = صح · ٢ = غلط · Enter للي بعده";
+  renderScore();
+  var body=$("stageBody"); body.innerHTML="";
+  if(g.type==="quiz") renderQuiz(body);
+  else if(g.type==="build") renderBuild(body);
+  else if(g.type==="sort") renderSort(body);
+  else renderTF(body);
+  startTimer(g.secs);
+}
+
+function addPoints(n){
+  if(S.mode==="teams") S.team[S.turn]+=n; else S.score+=n;
+  S.correct++;
+  renderScore();
+}
+
+function feedback(ok, correctText, why){
+  var fb=document.createElement("div");
+  fb.className="fb "+(ok?"ok":"bad");
+  fb.innerHTML='<div class="fbh">'+(ok?"✅ صح — ١٠ نقاط":"❌ مش صح")+'</div>'+
+    (correctText?'<div class="fix">'+esc(correctText)+'</div>':"")+
+    '<div class="why">'+bidi(why)+'</div>'+
+    '<div class="nextrow"><button class="btn" data-next="1">'+(S.i+1<S.total?"التالي ←":"النتيجة 🏁")+'</button></div>';
+  $("stageBody").appendChild(fb);
+  fb.scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+
+function next(){
+  if(!S.answered) return;
+  S.i++;
+  if(S.i>=S.total) finish(); else renderQ();
+}
+
+function timeUp(){
+  S.answered=true; stopTimer();
+  var g=S.game;
+  if(g.type==="quiz"){
+    var q=S.qs[S.i];
+    document.querySelectorAll("#stageBody .opt").forEach(function(b){ b.disabled=true; });
+    var right=document.querySelector('#stageBody .opt[data-i="'+q.a+'"]');
+    if(right) right.classList.add("correct");
+    feedback(false, q.q.replace(/___/g, q.opts[q.a]), "الوقت خلص ⏰ — "+q.why);
+  }else if(g.type==="build"){
+    var bq=S.qs[S.i];
+    feedback(false, bq.words.join(" "), "الوقت خلص ⏰ — "+bq.why);
+  }else if(g.type==="sort"){
+    var sq=S.qs[S.i];
+    feedback(false, g.buckets[sq.b].label, "الوقت خلص ⏰ — "+sq.why);
+  }else{
+    var tq=S.qs[S.i];
+    feedback(false, tq.ok?"صح":"غلط", "الوقت خلص ⏰ — "+tq.why);
+  }
+  SFX.wrong();
+}
+
+/* ---------- quiz ---------- */
+function renderQuiz(body){
+  var q=S.qs[S.i];
+  var qt=esc(q.q).replace(/___/g,'<span class="blank">&nbsp;</span>');
+  body.innerHTML='<div class="qcard"><div class="qs">'+qt+'</div>'+
+      (q.src?'<div class="qh">من وحدة: '+esc(q.src)+'</div>':"")+'</div>'+
+    '<div class="opts">'+q.opts.map(function(o,i){
+      return '<button class="opt" data-i="'+i+'"><span class="num">'+(i+1)+'</span>'+esc(o)+'</button>';
+    }).join("")+'</div>'+
+    '<div class="track"><div class="pts">+10</div><div class="ground"></div>'+
+      '<div class="rocket">🚀</div><div class="flag">🏁</div></div>';
+}
+
+function chooseOpt(i){
+  if(S.answered) return;
+  var q=S.qs[S.i];
+  if(i<0||i>=q.opts.length) return;
+  S.answered=true; stopTimer();
+  var ok=(i===q.a);
+  document.querySelectorAll("#stageBody .opt").forEach(function(b){
+    var bi=parseInt(b.getAttribute("data-i"),10);
+    b.disabled=true;
+    if(bi===q.a) b.classList.add("correct");
+    else if(bi===i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  var rocket=document.querySelector("#stageBody .rocket");
+  if(ok){
+    SFX.correct(); addPoints(10);
+    if(rocket){ rocket.style.left="calc(100% - 52px)"; rocket.style.transform="rotate(-18deg)"; }
+  }else{
+    SFX.wrong();
+    if(rocket){ rocket.style.transform="rotate(12deg)"; rocket.animate([{transform:"translateX(0)"},{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"translateX(0)"}],{duration:260}); }
+  }
+  feedback(ok, q.q.replace(/___/g, q.opts[q.a]), q.why);
+}
+
+/* ---------- build ---------- */
+var buildState=null;
+function renderBuild(body){
+  var q=S.qs[S.i];
+  buildState={q:q, picked:[]};
+  var order=shuffle(q.words.map(function(w,i){ return i; }));
+  body.innerHTML='<div class="prompt-ar">'+esc(q.ar)+'</div>'+
+    '<div class="tray" id="tray" dir="ltr" aria-label="الجملة بتاعتك"></div>'+
+    '<div class="tiles" id="pool" dir="ltr">'+order.map(function(idx){
+      return '<button class="tile" data-w="'+idx+'">'+esc(q.words[idx])+'</button>';
+    }).join("")+'</div>'+
+    '<div class="nextrow"><button class="btn" id="checkBtn" disabled>تحقق ✓</button></div>';
+}
+
+function pickTile(idx){
+  if(S.answered||!buildState) return;
+  var pool=$("pool"), tray=$("tray");
+  var btn=pool.querySelector('[data-w="'+idx+'"]');
+  if(!btn) return;
+  btn.classList.add("used");
+  var clone=btn.cloneNode(true);
+  clone.classList.remove("used");
+  clone.setAttribute("data-in-tray","1");
+  tray.appendChild(clone);
+  buildState.picked.push(idx);
+  SFX.click();
+  $("checkBtn").disabled = buildState.picked.length < buildState.q.words.length;
+}
+
+function unpickTile(idx){
+  if(S.answered||!buildState) return;
+  var pos=buildState.picked.lastIndexOf(idx);
+  if(pos<0) return;
+  buildState.picked.splice(pos,1);
+  var tray=$("tray"), tiles=tray.querySelectorAll("[data-in-tray]");
+  if(tiles.length) tiles[tiles.length-1].remove();
+  var pool=$("pool");
+  var btn=pool.querySelector('[data-w="'+idx+'"]');
+  if(btn) btn.classList.remove("used");
+  SFX.click();
+  $("checkBtn").disabled = buildState.picked.length < buildState.q.words.length;
+}
+
+function checkBuild(){
+  if(S.answered||!buildState) return;
+  var q=buildState.q;
+  if(buildState.picked.length<q.words.length) return;
+  S.answered=true; stopTimer();
+  var mine=buildState.picked.map(function(i){ return q.words[i]; }).join(" ");
+  var ok = mine.replace(/\s+/g," ").trim() === q.words.join(" ").replace(/\s+/g," ").trim();
+  document.querySelectorAll("#stageBody .tile").forEach(function(t){ t.disabled=true; });
+  var cb=$("checkBtn"); if(cb){ cb.disabled=true; cb.textContent=ok?"صح ✓":"غلط ✗"; cb.className="btn"+(ok?"":" ghost"); }
+  if(ok){ SFX.correct(); addPoints(10); }
+  else SFX.wrong();
+  feedback(ok, q.words.join(" "), q.why);
+}
+
+/* ---------- sort ---------- */
+function renderSort(body){
+  var g=S.game, q=S.qs[S.i];
+  body.innerHTML='<div class="sortcard">'+esc(q.t)+'</div>'+
+    '<div class="buckets">'+g.buckets.map(function(b,i){
+      return '<button class="bucket" data-b="'+i+'"><div class="bl">'+esc(b.label)+'</div>'+
+        '<div class="bh">'+esc(b.hint)+'</div><div class="bc">'+(i+1)+'</div></button>';
+    }).join("")+'</div>';
+}
+
+function chooseBucket(i){
+  if(S.answered) return;
+  var g=S.game, q=S.qs[S.i];
+  if(i<0||i>=g.buckets.length) return;
+  S.answered=true; stopTimer();
+  var ok=(i===q.b);
+  document.querySelectorAll("#stageBody .bucket").forEach(function(b){
+    var bi=parseInt(b.getAttribute("data-b"),10);
+    b.disabled=true;
+    if(bi===q.b) b.classList.add("right");
+    else if(bi===i) b.classList.add("bad");
+  });
+  if(ok){ SFX.correct(); addPoints(10); } else SFX.wrong();
+  feedback(ok, g.buckets[q.b].label, q.why);
+}
+
+/* ---------- true / false ---------- */
+function renderTF(body){
+  var q=S.qs[S.i];
+  body.innerHTML='<div class="tfcard">'+esc(q.t)+'</div>'+
+    '<div class="tfbtns"><button class="tfbtn yes" data-tf="1">✓ صح</button>'+
+    '<button class="tfbtn no" data-tf="0">✗ غلط</button></div>'+
+    '<div class="streak">'+(S.streak>1?"🔥 "+S.streak+" صح على التوالي":"")+'</div>';
+}
+
+function chooseTF(v){
+  if(S.answered) return;
+  var q=S.qs[S.i];
+  S.answered=true; stopTimer();
+  var ok=(v===!!q.ok);
+  document.querySelectorAll("#stageBody .tfbtn").forEach(function(b){
+    var bv=b.getAttribute("data-tf")==="1";
+    b.disabled=true;
+    if(bv===!!q.ok) b.classList.add("right");
+    else if(bv===v) b.classList.add("bad");
+  });
+  if(ok){ SFX.correct(); addPoints(10); S.streak++; }
+  else { SFX.wrong(); S.streak=0; }
+  feedback(ok, q.ok ? "الجملة صح ✓" : (q.fix || "الجملة غلط"), q.why);
+}
+
+/* ---------- end ---------- */
+function finish(){
+  stopTimer();
+  var pct=S.total? S.correct/S.total : 0;
+  var stars = pct>=0.9?3 : pct>=0.6?2 : pct>=0.3?1 : 0;
+  var key = S.mixed ? "mixed" : S.unit.id;
+  setStars(key, S.gi, stars);
+  var title = S.mixed ? "التحدي الكبير" : (S.unit.ar+" — "+S.game.name);
+  var msg = stars===3 ? "ممتاز! القاعدة دي تمام 👏"
+    : stars===2 ? "كويس جداً — جرّب تاني عشان الـ٣ نجوم"
+    : stars===1 ? "محاولة كويسة — راجع القاعدة وجرّب تاني"
+    : "لسه محتاجين مراجعة — شوف القاعدة وجرّب تاني";
+  var teamHTML="";
+  if(S.mode==="teams"){
+    var r=S.team[0], b=S.team[1];
+    var win = r>b ? '<div class="winner" style="background:#FCE7E2;color:#8C2C18">🔴 الفريق الأحمر كسب! '+ar(r)+' × '+ar(b)+'</div>'
+      : b>r ? '<div class="winner" style="background:#E5EDFD;color:#1C3F96">🔵 الفريق الأزرق كسب! '+ar(b)+' × '+ar(r)+'</div>'
+      : '<div class="winner" style="background:#FFF3CC;color:#7A5A00">تعادل! '+ar(r)+' × '+ar(b)+' 🤝</div>';
+    teamHTML=win;
+  }
+  $("endCard").innerHTML=
+    '<div style="font-size:15px;color:#5B6B70">'+esc(title)+'</div>'+
+    '<div class="big">'+(S.mode==="teams" ? "خلصنا!" : ar(S.score)+" نقطة")+'</div>'+
+    '<div class="starline">'+[1,2,3].map(function(i){ return '<i class="'+(i<=stars?"on":"")+'" style="animation-delay:'+(i*0.12)+'s">★</i>'; }).join("")+'</div>'+
+    '<div class="msg">'+esc(msg)+'</div>'+
+    '<div class="msg">صح '+ar(S.correct)+' من '+ar(S.total)+' · '+ar(Math.round(pct*100))+'٪</div>'+
+    teamHTML+
+    '<div class="row" style="margin-top:18px">'+
+      '<button class="btn" data-again="1">العب تاني 🔄</button>'+
+      (S.mixed?'':'<button class="btn ghost" data-unitback="1">لعبة تانية</button>')+
+    '</div>'+
+    '<div style="margin-top:8px"><button class="linkbtn" data-home="1">الرئيسية 🏠</button></div>';
+  show("end");
+  if(stars===3) SFX.win(); else SFX.correct();
+}
+
+function backToUnit(){
+  stopTimer();
+  if(S.mixed || !S.unit || S.unit.id==="mixed"){ renderHome(); show("home"); }
+  else openUnit(S.unit.id);
+}
+
+/* ---------- events ---------- */
+function bind(){
+  $("modeSeg").addEventListener("click", function(e){
+    var b=e.target.closest("button[data-mode]"); if(!b) return;
+    S.mode=b.getAttribute("data-mode");
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
+      var on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on?"true":"false");
+    });
+    $("modeHint").textContent = S.mode==="teams"
+      ? "الفريقين بياخدوا دور ورا دور. كل إجابة صح = ١٠ نقاط للفريق صاحب الدور."
+      : "اختار وحدة، وبعدين اختار لعبة من التلاتة. كل إجابة صح = ١٠ نقاط.";
+    SFX.click();
+  });
+
+  $("unitGrid").addEventListener("click", function(e){
+    var gb=e.target.closest(".gbtn");
+    if(gb){ SFX.click(); startGame(gb.getAttribute("data-unit"), parseInt(gb.getAttribute("data-gi"),10)); return; }
+    var card=e.target.closest(".ucard");
+    if(card && card.getAttribute("data-unit")!=="mixed"){ SFX.click(); openUnit(card.getAttribute("data-unit")); }
+  });
+
+  $("gameBtns").addEventListener("click", function(e){
+    var b=e.target.closest(".bigbtn"); if(!b) return;
+    SFX.click(); startGame(b.getAttribute("data-unit"), parseInt(b.getAttribute("data-gi"),10));
+  });
+
+  document.querySelector('[data-back="home"]').addEventListener("click", function(){ renderHome(); show("home"); });
+  $("backBtn").addEventListener("click", function(){ SFX.click(); backToUnit(); });
+
+  $("soundBtn").addEventListener("click", function(){
+    S.sound=!S.sound; this.classList.toggle("off",!S.sound);
+    this.textContent=S.sound?"🔊":"🔇";
+    if(S.sound){ ensureAudio(); SFX.click(); }
+  });
+  $("clockBtn").addEventListener("click", function(){
+    S.timerOn=!S.timerOn; this.classList.toggle("off",!S.timerOn);
+    if(S.timerOn){ if(!S.answered) startTimer(S.game.secs); else $("timerChip").style.display=""; }
+    else { stopTimer(); $("timerChip").style.display="none"; }
+    toast(S.timerOn?"المؤقت شغال ⏰":"المؤقت اتقفل");
+  });
+
+  $("stageBody").addEventListener("click", function(e){
+    var opt=e.target.closest(".opt"); if(opt){ chooseOpt(parseInt(opt.getAttribute("data-i"),10)); return; }
+    var bk=e.target.closest(".bucket"); if(bk){ chooseBucket(parseInt(bk.getAttribute("data-b"),10)); return; }
+    var tf=e.target.closest(".tfbtn"); if(tf){ chooseTF(tf.getAttribute("data-tf")==="1"); return; }
+    var tile=e.target.closest(".tile");
+    if(tile){
+      if(tile.hasAttribute("data-in-tray")) unpickTile(parseInt(tile.getAttribute("data-w"),10));
+      else pickTile(parseInt(tile.getAttribute("data-w"),10));
+      return;
+    }
+    if(e.target.closest("#checkBtn")){ checkBuild(); return; }
+    if(e.target.closest("[data-next]")){ next(); return; }
+  });
+
+  $("endCard").addEventListener("click", function(e){
+    if(e.target.closest("[data-again]")){ SFX.click(); startGame(S.mixed?"mixed":S.unit.id, S.gi); return; }
+    if(e.target.closest("[data-unitback]")){ SFX.click(); backToUnit(); return; }
+    if(e.target.closest("[data-home]")){ SFX.click(); renderHome(); show("home"); return; }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(!$("game").classList.contains("on")) return;
+    var k=e.key;
+    if(k==="Escape"){ backToUnit(); return; }
+    if(k==="Enter"||k===" "){
+      e.preventDefault();
+      if(S.answered){ next(); return; }
+      if(S.game.type==="build") checkBuild();
+      return;
+    }
+    if(k==="Backspace" && S.game.type==="build" && !S.answered){
+      e.preventDefault();
+      if(buildState && buildState.picked.length) unpickTile(buildState.picked[buildState.picked.length-1]);
+      return;
+    }
+    var n=parseInt(k,10);
+    if(!isNaN(n)){
+      if(S.game.type==="quiz") chooseOpt(n-1);
+      else if(S.game.type==="sort" && n>=1 && n<=S.game.buckets.length) chooseBucket(n-1);
+      else if(S.game.type==="tf" && (n===1||n===2)) chooseTF(n===1);
+    }
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    if(confirm("متأكد إنك عايز تمسح كل التقدم والنجوم؟")){
+      try{ localStorage.removeItem(LS); }catch(err){}
+      renderHome(); toast("التقدم اتمسح");
+    }
+  });
+
+  document.addEventListener("pointerdown", function once(){ ensureAudio(); document.removeEventListener("pointerdown", once); }, {once:true});
+}
+
+/* expose a tiny read-only hook for automated checks */
+window.GRAMMAR_APP={ units:UNITS, state:S, version:"1.0" };
+
+try{
+  renderHome();
+  bind();
+}catch(err){
+  var g=document.getElementById("unitGrid");
+  if(g) g.innerHTML='<div style="grid-column:1/-1;background:#FFF3CC;border:2px solid #F2B705;border-radius:14px;padding:16px;text-align:center;font-weight:700">الصفحة مش شغالة في المكان ده. افتح الملف في كروم أو سفاري.</div>';
+}
+})();
+</script>
+</body>
+</html>
